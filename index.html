@@ -946,10 +946,14 @@
         </div>
         <div id="clientDetails"></div>
 
-        <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
+        <div class="grid" style="grid-template-columns: 1.2fr 1.2fr 1fr;">
             <div class="input-group">
                 <label>Customer Full Name</label>
                 <input type="text" id="customer" placeholder="Client or Brand Name" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Contact Person</label>
+                <input type="text" id="contactPerson" placeholder="Brand Representative (Optional)" oninput="saveDraft()">
             </div>
             <div class="input-group">
                 <label>Billing Date</label>
@@ -1384,6 +1388,8 @@
         const recNo = "REC-" + dateStr + "-" + randNum;
 
         const customer = document.getElementById('customer').value || "Valued Client";
+        const contactPerson = document.getElementById('contactPerson').value.trim();
+        const contactPersonHtml = contactPerson ? `<p style="margin:2px 0 0; color:#525252; font-size:12px;">Attn: <b style="color:#000000;">${contactPerson}</b></p>` : '';
         const mobile = document.getElementById('mobile').value;
         const displayDate = getFormattedDate();
         const paymentMode = document.getElementById('paymentMode').value;
@@ -1514,6 +1520,7 @@
                     <div class="inv-meta-col">
                         <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Billed To</p>
                         <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        ${contactPersonHtml}
                         <p style="margin:2px 0 0; color:#525252; font-size:13px;">+91 ${mobile || '—'}</p>
                     </div>
                     <div class="inv-meta-right">
@@ -1606,6 +1613,7 @@
                     <div class="inv-meta-col">
                         <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Received From</p>
                         <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        ${contactPersonHtml}
                         <p style="margin:2px 0 0; color:#525252; font-size:13px;">+91 ${mobile || '—'}</p>
                     </div>
                     <div class="inv-meta-right">
@@ -1688,6 +1696,7 @@
 
     async function shareWhatsApp() {
         const name = document.getElementById('customer').value || "Client";
+        const contactPerson = document.getElementById('contactPerson').value.trim();
         let mobile = document.getElementById('mobile').value.replace(/\D/g, "");
         const total = document.getElementById('txtGrandTotal').innerText;
         const disc = document.getElementById('txtDiscount').innerText;
@@ -1719,6 +1728,7 @@
         msg += `_Make Your Mark_\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `*Client:* ${name}\n`;
+        if (contactPerson) msg += `*Attn:* ${contactPerson}\n`;
         msg += `*Mobile:* +91 ${mobile}\n`;
         msg += `*Date:* ${getFormattedDate()}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
@@ -1836,6 +1846,7 @@
         // Notice: billDate is intentionally NOT saved so it refreshes daily to today's date
         const draftData = {
             name: document.getElementById('customer').value,
+            contactPerson: document.getElementById('contactPerson').value,
             mob: document.getElementById('mobile').value,
             gstEnabled: document.getElementById('gstEnabled').checked,
             discount: document.getElementById('discount').value,
@@ -1866,6 +1877,7 @@
             isLoadingDraft = true;
 
             document.getElementById('customer').value = d.name || "";
+            document.getElementById('contactPerson').value = d.contactPerson || "";
             document.getElementById('mobile').value = d.mob || "";
             if (typeof d.gstEnabled === 'boolean') document.getElementById('gstEnabled').checked = d.gstEnabled;
             if (d.discount !== undefined) document.getElementById('discount').value = d.discount;
@@ -1898,4 +1910,3 @@
 </script>
 </body>
 </html>
-```
