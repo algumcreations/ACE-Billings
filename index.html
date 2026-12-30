@@ -856,6 +856,63 @@
             font-weight: 700;
         }
 
+        /* History Drawer & Utility Buttons */
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+        .history-item:hover {
+            border-color: var(--border-strong);
+        }
+        .btn-mini {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-mini:hover {
+            background: var(--invert-bg);
+            color: var(--invert-ink);
+            border-color: var(--invert-bg);
+        }
+        .btn-inline-fill {
+            background: transparent;
+            border: none;
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .btn-inline-fill:hover {
+            opacity: 0.7;
+        }
+
+        @media print {
+            body { background: #FFFFFF !important; padding: 0 !important; }
+            .app-container { border: none !important; box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
+            .header, .app-body > :not(#invoiceArea), .shortcuts-bar, .modal-overlay, #toast, .auto-save-badge { display: none !important; }
+            #invoiceArea { display: block !important; margin: 0 !important; overflow: visible !important; }
+            .invoice-card { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
+        }
+
         @media (max-width: 768px) {
             body { padding: 14px; }
             .header { padding: 24px 20px; }
@@ -916,6 +973,22 @@
     </div>
 </div>
 
+<!-- Invoice History Modal -->
+<div id="historyModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 560px;">
+        <div class="modal-header-black" style="padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <div>
+                <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px; text-transform: uppercase;">Invoice History</h3>
+                <p style="margin: 4px 0 0; font-size: 11px; color: #A3A3A3;">Saved locally in this browser (Last 25 bills)</p>
+            </div>
+            <button class="icon-btn" onclick="closeHistoryModal()" style="width: 36px; height: 36px; font-size: 14px;">✕</button>
+        </div>
+        <div class="modal-body" style="max-height: 60vh; overflow-y: auto; padding: 24px;">
+            <div id="historyList"></div>
+        </div>
+    </div>
+</div>
+
 <div class="app-container">
     <!-- Solid Black Editorial Header -->
     <div class="header">
@@ -924,6 +997,7 @@
             <p class="header-tagline">Make Your Mark</p>
         </div>
         <div class="header-btns">
+            <button class="icon-btn" onclick="openHistoryModal()" title="Invoice History (Alt+H)">☰</button>
             <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
             <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">◐</button>
         </div>
@@ -958,6 +1032,17 @@
             <div class="input-group">
                 <label>Billing Date</label>
                 <input type="date" id="billDate">
+            </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="input-group">
+                <label>Custom Invoice # (Optional)</label>
+                <input type="text" id="customInvNo" placeholder="Leave blank for auto serial" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Payment Due Date (Optional)</label>
+                <input type="date" id="dueDate" oninput="saveDraft()">
             </div>
         </div>
 
@@ -1022,7 +1107,10 @@
                 <input type="number" id="advAmount" value="0" oninput="saveDraft()">
             </div>
             <div class="input-group">
-                <label>Amount Received</label>
+                <label style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Amount Received</span>
+                    <button type="button" class="btn-inline-fill" onclick="markFullPaid()">Full Paid</button>
+                </label>
                 <input type="number" id="paidAmount" value="0" oninput="updateCalculations()">
             </div>
             <div class="input-group">
@@ -1042,10 +1130,12 @@
 
         <button class="btn-action btn-main" onclick="generateInvoice()" style="height: 58px; font-size: 15px; margin-top: 36px; letter-spacing: 0.5px;">Review & Generate Invoice</button>
 
-        <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 24px;">
+        <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 24px;">
             <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
+            <button class="btn-action btn-secondary" onclick="copyWhatsAppText()">Copy Summary</button>
             <button class="btn-action btn-secondary" onclick="downloadInvoice()">Save Invoice PNG</button>
             <button class="btn-action btn-secondary" onclick="downloadReceipt()">Save Receipt PNG</button>
+            <button class="btn-action btn-secondary" onclick="printInvoice()">Print / Save PDF</button>
         </div>
 
         <div id="invoiceArea" class="invoice-outer"></div>
@@ -1058,6 +1148,7 @@
 <div class="shortcuts-bar">
     <div class="shortcut-item"><span class="shortcut-key">Alt + N</span> New Service Row</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + G</span> Generate Invoice</div>
+    <div class="shortcut-item"><span class="shortcut-key">Alt + H</span> History</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + C</span> Clear Form</div>
 </div>
 
@@ -1166,6 +1257,7 @@
             const key = e.key.toLowerCase();
             if (key === 'n') { e.preventDefault(); addItemRow(); }
             if (key === 'g') { e.preventDefault(); generateInvoice(); }
+            if (key === 'h') { e.preventDefault(); openHistoryModal(); }
             if (key === 'c') { e.preventDefault(); clearForm(); }
         }
     });
@@ -1373,6 +1465,218 @@
         return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
+    // Persistent serial invoice counter (starts at 1042 so it never looks like 01)
+    function getNextSerialNumber() {
+        const key = 'algum_inv_serial_counter';
+        let current = parseInt(safeStorage.get(key), 10);
+        if (isNaN(current) || current < 1041) {
+            current = 1041;
+        }
+        const next = current + 1;
+        safeStorage.set(key, String(next));
+        return next;
+    }
+
+    function markFullPaid() {
+        const calc = updateCalculations();
+        document.getElementById('paidAmount').value = calc.finalNet;
+        updateCalculations();
+        showToast("Marked as fully paid");
+    }
+
+    function printInvoice() {
+        if (!document.getElementById('captureNode')) return showToast("Please generate invoice first");
+        window.print();
+    }
+
+    function buildWhatsAppMessage() {
+        const name = document.getElementById('customer').value || "Client";
+        const contactPerson = document.getElementById('contactPerson').value.trim();
+        let mobile = document.getElementById('mobile').value.replace(/\D/g, "");
+        const total = document.getElementById('txtGrandTotal').innerText;
+        const disc = document.getElementById('txtDiscount').innerText;
+        const advReq = parseFloat(document.getElementById('advAmount').value) || 0;
+        const paid = document.getElementById('paidAmount').value;
+        const mode = document.getElementById('paymentMode').value;
+        const balance = Math.max(0, parseFloat(total.replace(/₹|,/g, '')) - parseFloat(paid)).toFixed(2);
+        const notes = document.getElementById('customNotes').value.trim();
+
+        let itemsList = "";
+        document.querySelectorAll('.item-row').forEach((row) => {
+            const n = row.querySelector('.row-name').value;
+            const q = parseFloat(row.querySelector('.row-qty').value) || 0;
+            const r = parseFloat(row.querySelector('.row-rate').value) || 0;
+            const d = parseFloat(row.querySelector('.row-disc').value) || 0;
+            let lineTotal = (q * r) - d;
+            if (lineTotal < 0) lineTotal = 0;
+
+            if (n) {
+                itemsList += `• *${n}* (x${q}) - ₹${r.toLocaleString()}`;
+                if (d > 0) itemsList += ` [Disc: -₹${d.toLocaleString()}]`;
+                itemsList += ` = ₹${lineTotal.toLocaleString()}\n`;
+            }
+        });
+
+        let msg = `*ALGUM - CUSTOMER INVOICE*\n`;
+        msg += `_Make Your Mark_\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `*Client:* ${name}\n`;
+        if (contactPerson) msg += `*Attn:* ${contactPerson}\n`;
+        if (mobile) msg += `*Mobile:* +91 ${mobile}\n`;
+        msg += `*Date:* ${getFormattedDate()}\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `*Services:*\n${itemsList}`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `*PAYMENT SUMMARY:*\n`;
+        msg += `Final Amount: ${total}\n`;
+
+        if (parseFloat(disc.replace(/[^\d.]/g, '')) > 0) {
+            msg += `Global Disc Applied: ${disc}\n`;
+        }
+
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `*Amt Paid:* ₹${paid}\n`;
+        msg += `*Channel:* ${mode}\n`;
+
+        if (notes) {
+            msg += `\n*Note:* ${notes}\n`;
+        }
+
+        if (balance > 0) {
+            if (advReq > 0 && parseFloat(paid) === 0) {
+                let remBalance = Math.max(0, parseFloat(total.replace(/₹|,/g, '')) - advReq).toFixed(2);
+                msg += `\n*PAYMENT DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
+                msg += `*Tap to Pay Advance (₹${advReq}):*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${advReq}&cu=INR\n\n`;
+                msg += `*Tap to Pay Balance (₹${remBalance}):*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${remBalance}&cu=INR\n`;
+            } else {
+                msg += `\n*BALANCE DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
+                msg += `*Tap to Pay Balance:*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${balance}&cu=INR\n`;
+            }
+        } else {
+            msg += `*Status:* SETTLED (FULLY PAID)\n`;
+        }
+        msg += `\n_Thank you for choosing Algum._\n📧 algumco@gmail.com | 🌐 tinyurl.com/algumco | 📞 +91 7352185767`;
+        return msg;
+    }
+
+    function copyWhatsAppText() {
+        const text = buildWhatsAppMessage();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast("Invoice summary copied!");
+        } catch (e) {
+            showToast("Unable to copy summary");
+        }
+        document.body.removeChild(ta);
+    }
+
+    function saveToHistory(invNo, customer, total, balance, status) {
+        try {
+            const items = [];
+            document.querySelectorAll('.item-row').forEach(row => {
+                items.push({
+                    name: row.querySelector('.row-name').value,
+                    qty: row.querySelector('.row-qty').value,
+                    rate: row.querySelector('.row-rate').value,
+                    discount: row.querySelector('.row-disc').value
+                });
+            });
+
+            const entry = {
+                id: invNo,
+                date: getFormattedDate(),
+                customer,
+                contactPerson: document.getElementById('contactPerson').value,
+                mobile: document.getElementById('mobile').value,
+                total,
+                balance,
+                status,
+                gstEnabled: document.getElementById('gstEnabled').checked,
+                discount: document.getElementById('discount').value,
+                advAmt: document.getElementById('advAmount').value,
+                paidAmount: document.getElementById('paidAmount').value,
+                mode: document.getElementById('paymentMode').value,
+                notes: document.getElementById('customNotes').value,
+                dueDate: document.getElementById('dueDate').value,
+                items
+            };
+
+            let history = JSON.parse(safeStorage.get('algum_invoice_history') || '[]');
+            history = history.filter(h => h.id !== invNo);
+            history.unshift(entry);
+            if (history.length > 25) history = history.slice(0, 25);
+            safeStorage.set('algum_invoice_history', JSON.stringify(history));
+        } catch (e) {}
+    }
+
+    function openHistoryModal() {
+        const list = document.getElementById('historyList');
+        const history = JSON.parse(safeStorage.get('algum_invoice_history') || '[]');
+        if (history.length === 0) {
+            list.innerHTML = `<p style="text-align:center; color: var(--ink-muted); font-size:13px; padding:24px 0;">No invoices generated yet.</p>`;
+        } else {
+            list.innerHTML = history.map((h, idx) => `
+                <div class="history-item">
+                    <div>
+                        <div style="font-size:13px; font-weight:700; color: var(--ink);">${h.customer} <span style="color: var(--ink-muted); font-size:11px; font-weight:500;">#${h.id}</span></div>
+                        <div style="font-size:11px; color: var(--ink-muted); margin-top:2px;">${h.date} • Total: <b style="color:var(--ink);">₹${Number(h.total).toLocaleString()}</b> • ${h.status}</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-mini" onclick="loadFromHistory(${idx})">Load</button>
+                        <button class="btn-mini" onclick="deleteHistoryItem(${idx})">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('historyModal').style.display = 'flex';
+    }
+
+    function closeHistoryModal() {
+        document.getElementById('historyModal').style.display = 'none';
+    }
+
+    function loadFromHistory(idx) {
+        const history = JSON.parse(safeStorage.get('algum_invoice_history') || '[]');
+        const h = history[idx];
+        if (!h) return;
+        isLoadingDraft = true;
+        document.getElementById('customer').value = h.customer || "";
+        document.getElementById('contactPerson').value = h.contactPerson || "";
+        document.getElementById('mobile').value = h.mobile || "";
+        document.getElementById('customInvNo').value = h.id || "";
+        document.getElementById('dueDate').value = h.dueDate || "";
+        document.getElementById('gstEnabled').checked = !!h.gstEnabled;
+        document.getElementById('discount').value = h.discount || 0;
+        document.getElementById('advAmount').value = h.advAmt || 0;
+        document.getElementById('paidAmount').value = h.paidAmount || 0;
+        document.getElementById('paymentMode').value = h.mode || "Online UPI";
+        document.getElementById('customNotes').value = h.notes || "";
+
+        const container = document.getElementById('itemsContainer');
+        container.innerHTML = '';
+        (h.items || []).forEach(i => addItemRow(i));
+        if ((h.items || []).length === 0) addItemRow();
+
+        isLoadingDraft = false;
+        validateMobile();
+        updateCalculations();
+        closeHistoryModal();
+        showToast(`Loaded #${h.id}`);
+    }
+
+    function deleteHistoryItem(idx) {
+        let history = JSON.parse(safeStorage.get('algum_invoice_history') || '[]');
+        history.splice(idx, 1);
+        safeStorage.set('algum_invoice_history', JSON.stringify(history));
+        openHistoryModal();
+    }
+
     async function generateInvoice() {
         const calc = updateCalculations();
         const paid = parseFloat(document.getElementById('paidAmount').value) || 0;
@@ -1382,17 +1686,22 @@
 
         const now = new Date();
         const dateStr = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-        const randNum = Math.floor(Math.random() * 90 + 10);
+        const customInv = document.getElementById('customInvNo').value.trim();
+        const serialNum = customInv ? null : getNextSerialNumber();
 
-        const invNo = "B-" + dateStr + "-" + randNum;
-        const recNo = "REC-" + dateStr + "-" + randNum;
+        const invNo = customInv || ("B-" + dateStr + "-" + serialNum);
+        const recNo = customInv ? ("REC-" + customInv) : ("REC-" + dateStr + "-" + serialNum);
 
         const customer = document.getElementById('customer').value || "Valued Client";
         const contactPerson = document.getElementById('contactPerson').value.trim();
         const contactPersonHtml = contactPerson ? `<p style="margin:2px 0 0; color:#525252; font-size:12px;">Attn: <b style="color:#000000;">${contactPerson}</b></p>` : '';
+        const dueDateVal = document.getElementById('dueDate').value;
+        const dueDateHtml = dueDateVal ? `<p style="margin:4px 0 0; color:#525252; font-size:11px;">Due: <b style="color:#000000;">${new Date(dueDateVal + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></p>` : '';
         const mobile = document.getElementById('mobile').value;
         const displayDate = getFormattedDate();
         const paymentMode = document.getElementById('paymentMode').value;
+
+        saveToHistory(invNo, customer, calc.finalNet, balance, status);
 
         const notesVal = document.getElementById('customNotes').value.trim();
 
@@ -1527,6 +1836,7 @@
                         <div class="inv-meta-col">
                             <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Date of Issue</p>
                             <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${displayDate}</p>
+                            ${dueDateHtml}
                         </div>
                         <div class="inv-meta-col" style="border-left:1px solid #E0E0E0; padding-left:28px;">
                             <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Mode</p>
@@ -1618,11 +1928,12 @@
                     </div>
                     <div class="inv-meta-right">
                         <div class="inv-meta-col">
-                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Date</p>
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Date of Issue</p>
                             <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${displayDate}</p>
+                            ${dueDateHtml}
                         </div>
                         <div class="inv-meta-col" style="border-left:1px solid #E0E0E0; padding-left:28px;">
-                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Channel</p>
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Mode</p>
                             <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${paymentMode}</p>
                         </div>
                     </div>
@@ -1695,75 +2006,9 @@
     }
 
     async function shareWhatsApp() {
-        const name = document.getElementById('customer').value || "Client";
-        const contactPerson = document.getElementById('contactPerson').value.trim();
         let mobile = document.getElementById('mobile').value.replace(/\D/g, "");
-        const total = document.getElementById('txtGrandTotal').innerText;
-        const disc = document.getElementById('txtDiscount').innerText;
-        const advReq = parseFloat(document.getElementById('advAmount').value) || 0;
-        const paid = document.getElementById('paidAmount').value;
-        const mode = document.getElementById('paymentMode').value;
-        const balance = Math.max(0, parseFloat(total.replace(/₹|,/g, '')) - parseFloat(paid)).toFixed(2);
-        const notes = document.getElementById('customNotes').value.trim();
-
         if (mobile.length < 10) return showToast("Invalid phone number");
-
-        let itemsList = "";
-        document.querySelectorAll('.item-row').forEach((row) => {
-            const n = row.querySelector('.row-name').value;
-            const q = parseFloat(row.querySelector('.row-qty').value) || 0;
-            const r = parseFloat(row.querySelector('.row-rate').value) || 0;
-            const d = parseFloat(row.querySelector('.row-disc').value) || 0;
-            let lineTotal = (q * r) - d;
-            if (lineTotal < 0) lineTotal = 0;
-
-            if (n) {
-                itemsList += `• *${n}* (x${q}) - ₹${r.toLocaleString()}`;
-                if (d > 0) itemsList += ` [Disc: -₹${d.toLocaleString()}]`;
-                itemsList += ` = ₹${lineTotal.toLocaleString()}\n`;
-            }
-        });
-
-        let msg = `*ALGUM - CUSTOMER INVOICE*\n`;
-        msg += `_Make Your Mark_\n`;
-        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `*Client:* ${name}\n`;
-        if (contactPerson) msg += `*Attn:* ${contactPerson}\n`;
-        msg += `*Mobile:* +91 ${mobile}\n`;
-        msg += `*Date:* ${getFormattedDate()}\n`;
-        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `*Services:*\n${itemsList}`;
-        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `*PAYMENT SUMMARY:*\n`;
-        msg += `Final Amount: ${total}\n`;
-
-        if (parseFloat(disc.replace(/[^\d.]/g, '')) > 0) {
-            msg += `Global Disc Applied: ${disc}\n`;
-        }
-
-        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `*Amt Paid:* ₹${paid}\n`;
-        msg += `*Channel:* ${mode}\n`;
-
-        if (notes) {
-            msg += `\n*Note:* ${notes}\n`;
-        }
-
-        if (balance > 0) {
-            if (advReq > 0 && parseFloat(paid) === 0) {
-                let remBalance = Math.max(0, parseFloat(total.replace(/₹|,/g, '')) - advReq).toFixed(2);
-                msg += `\n*PAYMENT DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
-                msg += `*Tap to Pay Advance (₹${advReq}):*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${advReq}&cu=INR\n\n`;
-                msg += `*Tap to Pay Balance (₹${remBalance}):*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${remBalance}&cu=INR\n`;
-            } else {
-                msg += `\n*BALANCE DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
-                msg += `*Tap to Pay Balance:*\nupi://pay?pa=${UPI_ID}&pn=Algum&am=${balance}&cu=INR\n`;
-            }
-        } else {
-            msg += `*Status:* SETTLED (FULLY PAID)\n`;
-        }
-        msg += `\n_Thank you for choosing Algum._\n📧 algumco@gmail.com | 🌐 tinyurl.com/algumco | 📞 +91 7352185767`;
-
+        const msg = buildWhatsAppMessage();
         window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
     }
 
@@ -1847,6 +2092,8 @@
         const draftData = {
             name: document.getElementById('customer').value,
             contactPerson: document.getElementById('contactPerson').value,
+            customInvNo: document.getElementById('customInvNo').value,
+            dueDate: document.getElementById('dueDate').value,
             mob: document.getElementById('mobile').value,
             gstEnabled: document.getElementById('gstEnabled').checked,
             discount: document.getElementById('discount').value,
@@ -1878,6 +2125,8 @@
 
             document.getElementById('customer').value = d.name || "";
             document.getElementById('contactPerson').value = d.contactPerson || "";
+            document.getElementById('customInvNo').value = d.customInvNo || "";
+            document.getElementById('dueDate').value = d.dueDate || "";
             document.getElementById('mobile').value = d.mob || "";
             if (typeof d.gstEnabled === 'boolean') document.getElementById('gstEnabled').checked = d.gstEnabled;
             if (d.discount !== undefined) document.getElementById('discount').value = d.discount;
