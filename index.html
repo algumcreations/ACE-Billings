@@ -2507,7 +2507,7 @@
             document.getElementById('customer').value = d.name || "";
             document.getElementById('attnName').value = d.attn || "";
             document.getElementById('clientMeta').value = d.clientMeta || "";
-            document.getElementById('dueDate').value = d.dueDate || "";
+            document.getElementById('dueDate').value = (d.savedDate === getTodayISO()) ? (d.dueDate || "") : "";
             document.getElementById('manualInvNum').value = d.manualInvNum || "";
             document.getElementById('mobile').value = d.mob || "";
 
