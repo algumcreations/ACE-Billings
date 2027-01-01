@@ -1110,6 +1110,170 @@
             letter-spacing: 0.5px;
         }
 
+        /* --- NEW: Last 30 Days Local Client Stats Banner --- */
+        .local-stats-banner {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--brand-orange);
+            color: var(--ink);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .local-stats-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .local-stat-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .local-stat-pill.due {
+            background: var(--brand-orange-soft);
+            border-color: var(--brand-orange);
+            color: var(--brand-orange);
+        }
+
+        /* --- NEW: Integrated Analytics Dashboard Modal Styles --- */
+        .dash-modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 980px;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .dash-body {
+            padding: 20px 24px 24px;
+            overflow-y: auto;
+        }
+        .dash-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .dash-stat-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+        }
+        .dash-stat-card.accent { border-top-color: var(--brand-orange); }
+        .dash-stat-label {
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--ink-muted);
+        }
+        .dash-stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+            color: var(--ink);
+        }
+        .dash-stat-val.orange { color: var(--brand-orange); }
+        .dash-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .dash-toolbar input, .dash-toolbar select {
+            padding: 9px 12px;
+            font-size: 12px;
+            width: auto;
+        }
+        .dash-search {
+            flex: 1;
+            min-width: 200px;
+        }
+        .dash-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .dash-tab-btn {
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--ink-muted);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .dash-tab-btn.active {
+            background: var(--pure-black);
+            color: var(--pure-white);
+            border-color: var(--brand-orange);
+        }
+        .dash-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+        .dash-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+        .dash-table thead tr {
+            background: var(--pure-black);
+            color: #FFF;
+        }
+        .dash-table th, .dash-table td {
+            text-align: left;
+            padding: 11px 14px;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .dash-table th {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+        }
+        .dash-table tbody tr:hover { background: var(--surface-alt); }
+        .dash-act-btn {
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 4px;
+            white-space: nowrap;
+        }
+        .dash-act-btn:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+        .dash-act-btn.paid-btn { background: rgba(22, 163, 74, 0.12); color: #16a34a; border-color: rgba(22, 163, 74, 0.3); }
+        .dash-act-btn.remind-btn { background: var(--brand-orange-soft); color: var(--brand-orange); border-color: rgba(255, 122, 0, 0.35); }
+        @media (max-width: 768px) {
+            .dash-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media print {
             body { background: #fff !important; padding: 0 !important; }
             .app-container { border: none !important; box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
@@ -1178,13 +1342,13 @@
     </div>
 </div>
 
-<!-- Recent 25 Invoices History Modal -->
+<!-- Recent 500 Invoices History Modal -->
 <div id="historyModal" class="modal-overlay" style="display: none;">
     <div class="modal-card" style="max-width: 540px;">
         <div class="modal-header-black" style="padding: 24px 28px; text-align: left; display: flex; justify-content: space-between; align-items: center;">
             <div>
                 <h3 style="margin: 0; font-size: 17px; color: #FFFFFF;">Recent Invoices</h3>
-                <p style="margin: 2px 0 0; font-size: 11px; color: #A1A1AA;">Last 25 generated invoices • Tap to load</p>
+                <p style="margin: 2px 0 0; font-size: 11px; color: #A1A1AA;">Last 500 generated invoices • Tap to load</p>
             </div>
             <button class="icon-btn" onclick="closeHistoryModal()" style="width: 36px; height: 36px; font-size: 14px;">✕</button>
         </div>
@@ -1198,6 +1362,65 @@
     </div>
 </div>
 
+<!-- NEW: Integrated Analytics Dashboard Modal (Same File, Live Sync) -->
+<input type="file" id="dashImportFile" accept=".json" style="display:none;" onchange="handleDashImportJSON(event)">
+<div id="dashboardModal" class="modal-overlay" style="display: none;">
+    <div class="dash-modal-card">
+        <div class="modal-header-black" style="padding: 20px 24px; text-align: left; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+                <h3 style="margin: 0; font-size: 17px; color: #FFFFFF;">Client Analytics Dashboard</h3>
+                <p style="margin: 2px 0 0; font-size: 11px; color: #A1A1AA;">Live 30-Day &amp; All-Time Revenue (Up to 500 invoices)</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <button class="btn-subtle" onclick="document.getElementById('dashImportFile').click()" style="padding: 7px 12px; font-size: 10px;">Import JSON</button>
+                <button class="btn-subtle" onclick="exportDashJSON()" style="padding: 7px 12px; font-size: 10px;">Backup JSON</button>
+                <button class="btn-action btn-orange" onclick="exportDashCSV()" style="padding: 8px 14px; font-size: 11px; width: auto;">Download CSV</button>
+                <button class="icon-btn" onclick="closeDashboardModal()" style="width: 36px; height: 36px; font-size: 14px;">✕</button>
+            </div>
+        </div>
+        <div class="dash-body">
+            <div class="dash-stats-grid">
+                <div class="dash-stat-card accent">
+                    <div class="dash-stat-label" id="dashLblCount">Projects</div>
+                    <div class="dash-stat-val" id="dashStatCount">0</div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="dash-stat-label">Total Billed</div>
+                    <div class="dash-stat-val" id="dashStatBilled">₹0</div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="dash-stat-label">Collected</div>
+                    <div class="dash-stat-val" id="dashStatCollected">₹0</div>
+                </div>
+                <div class="dash-stat-card accent">
+                    <div class="dash-stat-label">Pending Due</div>
+                    <div class="dash-stat-val orange" id="dashStatDue">₹0</div>
+                </div>
+            </div>
+
+            <div class="dash-toolbar">
+                <input type="text" id="dashSearchInput" class="dash-search" placeholder="Search mobile, client name, or invoice #..." oninput="renderDashboard()">
+                <select id="dashRangeFilter" onchange="renderDashboard()">
+                    <option value="30">Last 30 Days</option>
+                    <option value="all">All Time (Up to 500)</option>
+                </select>
+                <select id="dashStatusFilter" onchange="renderDashboard()">
+                    <option value="all">All Status</option>
+                    <option value="due">Pending DUE Only</option>
+                    <option value="paid">PAID Only</option>
+                </select>
+            </div>
+
+            <div class="dash-tabs">
+                <button class="dash-tab-btn active" id="dashTabClients" onclick="switchDashTab('clients')">Client-Wise Summary</button>
+                <button class="dash-tab-btn" id="dashTabInvoices" onclick="switchDashTab('invoices')">All Invoices</button>
+            </div>
+
+            <div class="dash-table-wrap" id="dashTableWrap"></div>
+        </div>
+    </div>
+</div>
+
 <div class="app-container">
     <!-- Solid Black Editorial Header with InfiniteBB White Logo -->
     <div class="header">
@@ -1206,7 +1429,8 @@
             <p class="header-tagline">Envisioning What's Next</p>
         </div>
         <div class="header-btns">
-            <button class="icon-btn" onclick="openHistoryModal()" title="Recent Invoices (Last 25)">↺</button>
+            <button class="icon-btn" onclick="openDashboardModal()" title="Client Analytics Dashboard">📊</button>
+            <button class="icon-btn" onclick="openHistoryModal()" title="Recent Invoices (Last 500)">↺</button>
             <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
             <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">◐</button>
         </div>
@@ -1228,6 +1452,8 @@
             </div>
         </div>
         <div id="clientDetails"></div>
+        <!-- NEW: Local 30-Day Client Record Summary -->
+        <div id="localClientStats"></div>
 
         <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
             <div class="input-group">
@@ -1387,7 +1613,7 @@
     const BRAND_LOGO = "https://i.ibb.co/dsgHCxMY/20261220-082625.png";
     const DRAFT_KEY = "ibb_bill_draft_v2";
     const HISTORY_KEY = "ibb_invoice_history_v1";
-    const MAX_HISTORY = 25;
+    const MAX_HISTORY = 500;
 
     const inventory = [
         {name:"Classic Poster Design", price:499, gst:18},
@@ -1468,9 +1694,39 @@
         const dateISO = document.getElementById('billDate').value;
         if (val) {
             el.innerText = `Format: ${buildInvoiceNumber(val, dateISO).invNo}`;
+            el.style.cursor = 'default';
+            el.onclick = null;
         } else {
-            el.innerText = '';
+            const nextNum = getNextAutoInvoiceNum();
+            if (nextNum) {
+                el.innerText = `Next suggested: #${nextNum} (tap to fill)`;
+                el.style.cursor = 'pointer';
+                el.onclick = () => {
+                    document.getElementById('manualInvNum').value = nextNum;
+                    updateInvoiceNoPreview();
+                    saveDraft();
+                };
+            } else {
+                el.innerText = '';
+                el.onclick = null;
+            }
         }
+    }
+
+    function getNextAutoInvoiceNum() {
+        const list = getHistory();
+        let maxNum = 0;
+        list.forEach(item => {
+            if (item.manualInvNum) {
+                const n = parseInt(String(item.manualInvNum).replace(/\D/g, ''), 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            } else if (item.invNo && /^B(\d+)-/i.test(item.invNo)) {
+                const m = item.invNo.match(/^B(\d+)-/i);
+                const n = parseInt(m[1], 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            }
+        });
+        return maxNum > 0 ? maxNum + 1 : null;
     }
 
     // Preload white InfiniteBB logo as a CORS-clean DataURL so html2canvas always prints it in PNG downloads
@@ -1572,7 +1828,59 @@
         const wrap = document.getElementById('mobileWrapper');
         if (val.length === 10) wrap.classList.add('valid');
         else wrap.classList.remove('valid');
+        renderLocalClientStats(val);
         saveDraft();
+    }
+
+    // --- NEW: Calculate Last 30 Days Projects & Total Value by Mobile Number from localStorage ---
+    function renderLocalClientStats(mobile) {
+        const box = document.getElementById('localClientStats');
+        if (!box) return;
+        const cleanMob = (mobile || '').replace(/\D/g, '');
+        if (cleanMob.length !== 10) {
+            box.innerHTML = '';
+            return;
+        }
+
+        const list = getHistory();
+        const now = new Date();
+        const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+        let count30 = 0;
+        let totalValue30 = 0;
+        let pendingDue30 = 0;
+
+        list.forEach(item => {
+            const itemMob = (item.mob || '').replace(/\D/g, '');
+            if (itemMob !== cleanMob) return;
+
+            const itemDate = item.billDate ? new Date(item.billDate + 'T00:00:00') : null;
+            if (itemDate && !isNaN(itemDate.getTime()) && itemDate >= thirtyDaysAgo) {
+                count30 += 1;
+                totalValue30 += Number(item.finalNet || 0);
+                pendingDue30 += Number(item.balance || 0);
+            }
+        });
+
+        if (count30 === 0) {
+            box.innerHTML = '';
+            return;
+        }
+
+        const duePill = pendingDue30 > 0
+            ? `<span class="local-stat-pill due">Pending: ₹${pendingDue30.toLocaleString()}</span>`
+            : `<span class="local-stat-pill">All Settled</span>`;
+
+        box.innerHTML = `
+            <div class="local-stats-banner">
+                <span><b>Last 30 Days Record</b> (${cleanMob})</span>
+                <div class="local-stats-pills">
+                    <span class="local-stat-pill">${count30} ${count30 === 1 ? 'Project' : 'Projects'}</span>
+                    <span class="local-stat-pill">Total: ₹${totalValue30.toLocaleString()}</span>
+                    ${duePill}
+                </div>
+            </div>
+        `;
     }
 
     function handleFileSelect() {
@@ -1708,6 +2016,240 @@
         closeHistoryModal();
         showToast(`Loaded Invoice #${item.invNo}`);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- NEW: Integrated Analytics Dashboard Logic (Same File) ---
+    let dashCurrentTab = 'clients';
+
+    function openDashboardModal() {
+        document.getElementById('dashboardModal').style.display = 'flex';
+        renderDashboard();
+    }
+
+    function closeDashboardModal() {
+        document.getElementById('dashboardModal').style.display = 'none';
+    }
+
+    function switchDashTab(tab) {
+        dashCurrentTab = tab;
+        document.getElementById('dashTabClients').classList.toggle('active', tab === 'clients');
+        document.getElementById('dashTabInvoices').classList.toggle('active', tab === 'invoices');
+        renderDashboard();
+    }
+
+    function getDashFilteredInvoices() {
+        const list = getHistory();
+        const q = document.getElementById('dashSearchInput').value.trim().toLowerCase();
+        const range = document.getElementById('dashRangeFilter').value;
+        const status = document.getElementById('dashStatusFilter').value;
+        const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+
+        return list.filter(inv => {
+            if (range === '30' && inv.billDate) {
+                const d = new Date(inv.billDate + 'T00:00:00');
+                if (isNaN(d.getTime()) || d < cutoff) return false;
+            }
+            if (status === 'due' && Number(inv.balance || 0) <= 0) return false;
+            if (status === 'paid' && Number(inv.balance || 0) > 0) return false;
+
+            if (q) {
+                const hay = `${inv.invNo || ''} ${inv.name || ''} ${inv.mob || ''} ${inv.attn || ''}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+    }
+
+    function renderDashboard() {
+        const list = getDashFilteredInvoices();
+        const range = document.getElementById('dashRangeFilter').value;
+
+        let totalBilled = 0;
+        let totalDue = 0;
+        list.forEach(inv => {
+            totalBilled += Number(inv.finalNet || 0);
+            totalDue += Number(inv.balance || 0);
+        });
+        const totalCollected = Math.max(0, totalBilled - totalDue);
+
+        document.getElementById('dashLblCount').innerText = range === '30' ? 'Projects (30 Days)' : 'Total Projects';
+        document.getElementById('dashStatCount').innerText = list.length;
+        document.getElementById('dashStatBilled').innerText = `₹${totalBilled.toLocaleString()}`;
+        document.getElementById('dashStatCollected').innerText = `₹${totalCollected.toLocaleString()}`;
+        document.getElementById('dashStatDue').innerText = `₹${totalDue.toLocaleString()}`;
+
+        const wrap = document.getElementById('dashTableWrap');
+        if (list.length === 0) {
+            wrap.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--ink-muted); font-size:12px;">No invoices found for the selected filter.</div>`;
+            return;
+        }
+
+        if (dashCurrentTab === 'clients') {
+            const map = {};
+            list.forEach(inv => {
+                const key = (inv.mob || '').replace(/\D/g, '') || (inv.name || 'Unknown');
+                if (!map[key]) {
+                    map[key] = {
+                        mob: inv.mob || '—',
+                        name: inv.name || 'Valued Client',
+                        projects: 0,
+                        total: 0,
+                        due: 0,
+                        lastDate: inv.displayDate || inv.billDate || '—'
+                    };
+                }
+                map[key].projects += 1;
+                map[key].total += Number(inv.finalNet || 0);
+                map[key].due += Number(inv.balance || 0);
+            });
+
+            const clients = Object.values(map).sort((a, b) => b.total - a.total);
+            wrap.innerHTML = `
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Mobile</th>
+                            <th>Projects</th>
+                            <th>Total Value</th>
+                            <th>Pending Due</th>
+                            <th>Last Invoice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${clients.map(c => `
+                            <tr>
+                                <td><b>${c.name}</b></td>
+                                <td>${c.mob}</td>
+                                <td><b>${c.projects}</b></td>
+                                <td><b>₹${c.total.toLocaleString()}</b></td>
+                                <td>${c.due > 0 ? `<span class="history-status due">₹${c.due.toLocaleString()} DUE</span>` : `<span class="history-status paid">Settled</span>`}</td>
+                                <td>${c.lastDate}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } else {
+            wrap.innerHTML = `
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Mobile</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(inv => {
+                            const safeInv = String(inv.invNo || '').replace(/'/g, "\\'");
+                            const isDue = Number(inv.balance || 0) > 0;
+                            const actions = isDue
+                                ? `<button class="dash-act-btn remind-btn" onclick="sendDueReminder('${safeInv}')">Remind</button><button class="dash-act-btn paid-btn" onclick="markInvoicePaid('${safeInv}')">Mark Paid</button>`
+                                : `<span style="font-size:10px; color:var(--ink-muted);">—</span>`;
+                            return `
+                            <tr>
+                                <td style="color:var(--brand-orange); font-weight:700;">#${inv.invNo || ''}</td>
+                                <td>${inv.displayDate || inv.billDate || '—'}</td>
+                                <td><b>${inv.name || 'Valued Client'}</b></td>
+                                <td>${inv.mob || '—'}</td>
+                                <td><b>₹${Number(inv.finalNet || 0).toLocaleString()}</b></td>
+                                <td>${!isDue ? `<span class="history-status paid">PAID</span>` : `<span class="history-status due">DUE ₹${Number(inv.balance).toLocaleString()}</span>`}</td>
+                                <td>${actions}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+    }
+
+    function markInvoicePaid(invNo) {
+        const list = getHistory();
+        const idx = list.findIndex(item => item.invNo === invNo);
+        if (idx === -1) return;
+        list[idx].paidAmount = list[idx].finalNet;
+        list[idx].balance = 0;
+        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
+        renderDashboard();
+        renderLocalClientStats(document.getElementById('mobile').value);
+        showToast(`Invoice #${invNo} marked as PAID`);
+    }
+
+    function sendDueReminder(invNo) {
+        const list = getHistory();
+        const inv = list.find(item => item.invNo === invNo);
+        if (!inv) return;
+        const cleanMob = String(inv.mob || '').replace(/\D/g, '');
+        if (cleanMob.length < 10) return showToast('Valid mobile number not found');
+        const due = Number(inv.balance || 0);
+        const upiLink = `upi://pay?pa=${UPI_ID}&pn=${BRAND_NAME}&am=${due.toFixed(2)}&cu=INR`;
+        let msg = `Hello *${inv.name || 'Valued Client'}*,\n`;
+        msg += `Friendly payment reminder from *${BRAND_NAME}* for Invoice *#${inv.invNo}* (${inv.displayDate || inv.billDate || ''}).\n\n`;
+        msg += `• Total Amount: *₹${Number(inv.finalNet || 0).toLocaleString()}*\n`;
+        msg += `• Pending Balance: *₹${due.toLocaleString()}*\n\n`;
+        msg += `Pay quickly via UPI:\n${upiLink}\n`;
+        msg += `UPI ID: \`${UPI_ID}\`\n\nThank you!\n*Team ${BRAND_NAME}*`;
+        window.open(`https://wa.me/91${cleanMob}?text=${encodeURIComponent(msg)}`);
+    }
+
+    function exportDashJSON() {
+        const list = getHistory();
+        const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `InfiniteBB_Invoices_Backup_${getTodayISO()}.json`;
+        a.click();
+        showToast('JSON backup downloaded!');
+    }
+
+    function handleDashImportJSON(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const imported = JSON.parse(reader.result);
+                if (!Array.isArray(imported)) throw new Error('Invalid format');
+                safeStorage.set(HISTORY_KEY, JSON.stringify(imported.slice(0, MAX_HISTORY)));
+                renderDashboard();
+                renderLocalClientStats(document.getElementById('mobile').value);
+                showToast(`Imported ${imported.length} invoices!`);
+            } catch (err) {
+                showToast('Invalid JSON backup file');
+            }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+    }
+
+    function exportDashCSV() {
+        const list = getDashFilteredInvoices();
+        if (list.length === 0) return showToast('No data to export');
+        const headers = ['Invoice No', 'Date', 'Client', 'Attn', 'Mobile', 'Total', 'Paid', 'Balance Due', 'Mode'];
+        const rows = list.map(inv => [
+            inv.invNo || '',
+            inv.displayDate || inv.billDate || '',
+            `"${(inv.name || '').replace(/"/g, '""')}"`,
+            `"${(inv.attn || '').replace(/"/g, '""')}"`,
+            inv.mob || '',
+            inv.finalNet || 0,
+            inv.paidAmount || 0,
+            inv.balance || 0,
+            inv.mode || ''
+        ].join(','));
+
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `InfiniteBB_Report_${getTodayISO()}.csv`;
+        a.click();
+        showToast('CSV report downloaded!');
     }
 
     function init() {
@@ -2182,6 +2724,9 @@
             finalNet: calc.finalNet,
             balance
         });
+
+        // Refresh Last 30 Days local summary immediately after saving
+        renderLocalClientStats(mobile);
 
         // Show Ready Status Banner
         const readyBanner = document.getElementById('readyBanner');
